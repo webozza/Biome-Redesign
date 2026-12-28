@@ -1,4 +1,5 @@
 import { annotateContent, pages } from "./scripts/content-catalog.mjs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { createSiteFooterHtml } from "./src/components/site-footer.js";
@@ -20,7 +21,6 @@ const HEADER_BOOTSTRAP_HTML = `    <style data-site-header-bootstrap>
       document.documentElement.classList.add("js");
     </script>`;
 const HEADER_ENTRY_ACTIVE_PAGES = new Map([
-  [resolve(import.meta.dirname, "index.html"), "home"],
   [resolve(import.meta.dirname, "terms-and-conditions/index.html"), "terms"],
   [resolve(import.meta.dirname, "privacy-policy/index.html"), "privacy"],
   [resolve(import.meta.dirname, "safety-standards/index.html"), "safety"],
@@ -44,6 +44,10 @@ const siteHeaderHtmlPlugin = () => ({
   transformIndexHtml: {
     order: "pre",
     handler(html, context) {
+      // The redesigned homepage owns its navigation. Policy pages use shared templates.
+      if (resolve(context.filename) === resolve(import.meta.dirname, "index.html")) {
+        return html;
+      }
       const markers = [...html.matchAll(HEADER_MARKER_PATTERN)];
       const footerMarkers = [...html.matchAll(FOOTER_MARKER_PATTERN)];
       const pageName = context.filename ?? context.path;
@@ -142,6 +146,25 @@ const siteHeaderHtmlPlugin = () => ({
 export default defineConfig({
   plugins: [
     siteHeaderHtmlPlugin(),
+    {
+      name: "homepage-runtime-assets",
+      apply: "build",
+      generateBundle() {
+        // Classic deferred scripts share browser globals. The tab images are selected at runtime.
+        const files = [
+          "concept.js", "motion-direction.js", "visual-scenes.js", "aura.js",
+          "vendor/gsap.min.js", "vendor/ScrollTrigger.min.js",
+          "concept-assets/profile.png", "concept-assets/story.png", "concept-assets/post.png",
+        ];
+        for (const fileName of files) {
+          this.emitFile({
+            type: "asset",
+            fileName,
+            source: readFileSync(resolve(import.meta.dirname, fileName)),
+          });
+        }
+      },
+    },
     {
       name: "website-content-bindings",
       transformIndexHtml: {
