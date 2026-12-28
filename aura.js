@@ -16,7 +16,7 @@ function registerAuraMotion() {
 
     // Move the product or supporting layer while the reading surface stays steady.
     enter('#ecosystem .portfolio-art', { scale: .95, y: distance / 2 });
-    enter('.market-role .editorial-photo', { y: distance, scale: .98 }, .14);
+    enter('.market-role .market-photo', { y: distance, scale: .98 }, .14);
     enter('#trusted .trust-phones', { x: -distance, rotationY: -6, transformPerspective: 900 });
     enter('#faq details', { x: -distance / 2 }, .045);
     gsap.from('.film-panel .community-photo', {
@@ -58,7 +58,7 @@ function showScene(index) {
   sceneIndex = index;
   sceneCount.textContent = (index + 1) + ' | ' + scenePhotos.length;
   sceneCount.setAttribute('aria-label', 'Scene ' + (index + 1) + ' of ' + scenePhotos.length);
-  mission.querySelector("#mission-title + p").textContent = sceneButtons[index].dataset.caption;
+  mission.querySelector(".mission-caption").textContent = sceneButtons[index].dataset.caption;
   sceneButtons.forEach((button, i) => {
     button.setAttribute('aria-pressed', String(i === index));
     scenePhotos[i].classList.toggle('previous', i === previous);
@@ -127,7 +127,7 @@ function observeHomepageReveals() {
   }, { threshold: [0, .25] });
 
   const titles = document.querySelectorAll('main section:not(#mission) h2, #footer .brand');
-  const artwork = document.querySelectorAll('#profile .profile-display, #ecosystem .portfolio-art, .market-role .editorial-photo, #trusted .trust-phones, #promotional-video .community-photo');
+  const artwork = document.querySelectorAll('#profile .profile-display, #ecosystem .portfolio-art, .market-role .market-photo, #trusted .trust-phones, #promotional-video .community-photo');
   for (const element of [...titles, ...artwork]) {
     element.classList.add(element.matches('h2, .brand') ? 'scroll-title' : 'scroll-art');
     observer.observe(element);

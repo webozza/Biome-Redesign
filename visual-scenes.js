@@ -282,3 +282,37 @@ supportForm.addEventListener('submit', event => {
   draft.rel = 'noopener';
   draft.click();
 });
+
+document.querySelectorAll('.market-role ol').forEach(roadmap => {
+  const steps = [...roadmap.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let timer;
+  function update() {
+    clearInterval(timer);
+    steps.forEach(step => step.classList.remove('roadmap-current'));
+    if (!visible || reduce.matches || document.hidden || document.body.classList.contains('motion-paused')) {
+      return;
+    }
+    let index = 0;
+    steps[index].classList.add('roadmap-current');
+    timer = setInterval(() => {
+      steps[index].classList.remove('roadmap-current');
+      index = (index + 1) % steps.length;
+      steps[index].classList.add('roadmap-current');
+    }, 2400);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(roadmap);
+  reduce.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+});
+
+const marketPanelObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    entry.target.classList.toggle('float-visible', entry.isIntersecting);
+  }
+});
+document.querySelectorAll('.market-role').forEach(panel => marketPanelObserver.observe(panel));
