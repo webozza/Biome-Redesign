@@ -679,8 +679,19 @@
 
 }
 @media(max-width:760px) {
-  #mission.mission-section { min-height: 580px; padding: 180px 20px 32px; }
-  #mission.mission-section::before { background: linear-gradient(0deg,#10251bf5 3%,#10251bcc 50%,#10251b0a 88%); }
+  #mission.mission-section {
+    min-height: 0;
+    padding: 0 0 32px;
+    gap: 0;
+    background: #203429;
+  }
+  #mission .mission-backdrop {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  #mission.mission-section::before { content: none; }
+  #mission .mission-spread { box-sizing: border-box; padding: 24px 20px 0; }
   .mission-controls { align-items: end; }
   .mission-scenes { gap: 5px; }
   .mission-controls button { font-size: 12px; padding-inline: 10px; }
@@ -1826,7 +1837,7 @@ body:not(.motion-paused) .portfolio-art.lit::after { display: none; }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   #mission.photo-ready:not(.photo-unfolding) .mission-backdrop { clip-path: ellipse(18% 115% at 100% 50%); }
   #mission.photo-unfolding .mission-backdrop {
     animation: mission-photo-unfold 2.1s cubic-bezier(.4,.08,.24,1);
