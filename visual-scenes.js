@@ -252,6 +252,23 @@ function showFilm(playing) {
   ], { duration: 480, easing: 'cubic-bezier(.22,.75,.25,1)' });
 }
 
+// Some mobile browsers give the cross-origin player a smaller viewport than its iframe.
+const youtubeOrigin = 'https://www.youtube-nocookie.com';
+window.addEventListener('message', event => {
+  const frame = screenArea.querySelector('iframe');
+  if (event.origin !== youtubeOrigin || !frame || event.source !== frame.contentWindow ||
+      typeof event.data !== 'string' || frame.dataset.measured) return;
+  let message;
+  try { message = JSON.parse(event.data); } catch { return; }
+  const size = message?.info?.size;
+  if (message.event !== 'initialDelivery' || !size?.width || !size.height) return;
+  frame.dataset.measured = 'true';
+  const ratio = window.devicePixelRatio;
+  if (ratio <= 1 || Math.abs(size.width * ratio - screenArea.clientWidth) > 3 ||
+      Math.abs(size.height * ratio - screenArea.clientHeight) > 3) return;
+  frame.style.width = frame.style.height = (ratio * 100) + '%';
+});
+
 watchLink.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -261,7 +278,12 @@ watchLink.addEventListener('click', event => {
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   const videoId = new URL(watchLink.href).searchParams.get('v');
-  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&playsinline=1';
+  const embed = new URL('/embed/' + encodeURIComponent(videoId), youtubeOrigin);
+  embed.search = new URLSearchParams({ autoplay: '1', playsinline: '1', enablejsapi: '1', origin: location.origin });
+  frame.addEventListener('load', () => {
+    frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'biome-film', channel: 'widget' }), youtubeOrigin);
+  });
+  frame.src = embed.href;
   showFilm(true);
   screenArea.replaceChildren(frame);
   frame.focus({ preventScroll: true });
