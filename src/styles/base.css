@@ -1,0 +1,49 @@
+html {
+  color-scheme: light;
+  background-color: var(--color-off-white);
+}
+
+body {
+  color: var(--color-description-dark);
+  background-color: var(--color-off-white);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-fluid);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-heading-dark);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+:where(p, li, input, textarea, select, button) {
+  font-family: var(--font-body);
+}
+
+a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  /* outline: 0.1875rem solid currentColor; */
+  /* outline-offset: 0.1875rem; */
+  outline: none;
+  outline-offset: 0;
+}
+
+img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+::selection {
+  color: var(--color-white);
+  background-color: var(--color-green-dark);
+}

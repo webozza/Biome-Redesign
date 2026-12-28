@@ -1,0 +1,442 @@
+.account-deletion-page {
+  --account-deletion-safe-inline: max(
+    var(--page-padding-inline),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  --account-deletion-sticky-header-offset: clamp(11rem, 11vw, 13.5rem);
+
+  display: grid;
+  overflow-x: clip;
+  color: var(--color-description-dark);
+  background: var(--color-off-white);
+}
+
+.account-deletion-page > .site-header,
+.account-deletion-page > main {
+  grid-area: 1 / 1;
+}
+
+.account-deletion-page > main {
+  min-width: 0;
+}
+
+.account-deletion-page > .site-footer {
+  grid-area: 2 / 1;
+}
+
+.account-deletion-page .container {
+  width: min(
+    100% - (2 * var(--account-deletion-safe-inline)),
+    var(--content-max-width)
+  );
+}
+
+.account-deletion-page .site-header {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  color: var(--color-menu-text);
+  background: transparent;
+  transition:
+    padding-block-start 0.3s linear,
+    background 0.3s linear;
+}
+
+.account-deletion-page .site-header.is-scrolled {
+  padding-block-start: 0;
+  background: var(--hero-gradient);
+}
+
+.account-deletion-page
+  :where(
+    .account-deletion-toc__link,
+    .account-deletion-content a
+  ):focus-visible {
+  outline: 0.1875rem solid var(--color-green-dark);
+  outline-offset: 0.25rem;
+}
+
+.account-deletion-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18.75rem 0 6.25rem;
+  background: var(--hero-gradient);
+}
+
+.account-deletion-hero::before,
+.account-deletion-hero::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.account-deletion-hero::before {
+  top: 20%;
+  right: -10rem;
+  width: clamp(18rem, 34vw, 34rem);
+  aspect-ratio: 1;
+  background: rgb(247 247 247 / 22%);
+}
+
+.account-deletion-hero::after {
+  bottom: -12rem;
+  left: 36%;
+  width: clamp(16rem, 28vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(53 69 63 / 16%);
+}
+
+.account-deletion-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.account-deletion-hero__eyebrow {
+  margin-block-end: 1rem;
+  color: var(--color-green-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.account-deletion-hero__title {
+  max-width: 12ch;
+  font-size: clamp(3.5rem, 7.6vw, 8.5rem);
+  line-height: 0.94;
+}
+
+.account-deletion-main {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+.account-deletion-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  gap: 1.875rem;
+  align-items: start;
+}
+
+.account-deletion-toc {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid rgb(53 69 63 / 18%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 1rem 3rem rgb(53 69 63 / 6%);
+  backdrop-filter: blur(1rem);
+}
+
+.account-deletion-toc__title {
+  margin-block-end: 1rem;
+  padding-inline: 0.75rem;
+  color: var(--color-green-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.account-deletion-toc__list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-deletion-toc__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  color: var(--color-green-dark);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.account-deletion-toc__number {
+  color: rgb(53 69 63 / 58%);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-deletion-toc__link:hover {
+  background: rgb(204 226 188 / 42%);
+}
+
+.account-deletion-toc__link[aria-current="location"] {
+  color: var(--color-off-white);
+  background: var(--color-green-dark);
+  font-weight: 600;
+}
+
+.account-deletion-toc__link[aria-current="location"]
+  .account-deletion-toc__number {
+  color: #cce2bc;
+}
+
+.account-deletion-toc__link[aria-current="location"]::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 2px solid var(--color-off-white);
+  border-radius: 50%;
+  content: "";
+}
+
+.account-deletion-content {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.account-deletion-section {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  scroll-margin-top: calc(var(--account-deletion-sticky-header-offset) + 1rem);
+  border: 1px solid rgb(53 69 63 / 15%);
+  border-radius: clamp(1.25rem, 2vw, 2rem);
+  background: var(--color-white);
+}
+
+.account-deletion-section__number {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.25rem;
+  color: var(--color-green-dark);
+  background: #cce2bc;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-deletion-section__body {
+  min-width: 0;
+  max-width: 75ch;
+}
+
+.account-deletion-section__title {
+  margin-block-end: 1.5rem;
+  scroll-margin-top: calc(var(--account-deletion-sticky-header-offset) + 1rem);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.account-deletion-section__title:focus {
+  border-right: 3px solid var(--color-green-dark);
+}
+
+.account-deletion-section__body :where(p, ul, ol) + :where(p, ul, ol, h3) {
+  margin-block-start: 1rem;
+}
+
+.account-deletion-section__body p,
+.account-deletion-section__body li {
+  color: var(--color-description-dark);
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  line-height: 1.8;
+}
+
+.account-deletion-section__body ul,
+.account-deletion-section__body ol {
+  display: grid;
+  gap: 0.55rem;
+  padding-inline-start: 1.25rem;
+}
+
+.account-deletion-section__body li::marker {
+  color: #7cb059;
+  font-weight: 600;
+}
+
+.account-deletion-section__body h3 {
+  color: var(--color-green-dark);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.account-deletion-contact-line {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 67.5001rem) and (min-height: 52rem) {
+  .account-deletion-toc {
+    position: sticky;
+    top: var(--account-deletion-sticky-header-offset);
+  }
+}
+
+@media (max-width: 67.5rem) {
+  .account-deletion-page {
+    --account-deletion-sticky-header-offset: clamp(9.5rem, 15vw, 10rem);
+  }
+
+  .account-deletion-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .account-deletion-toc {
+    position: relative;
+    top: auto;
+    padding: 1rem;
+  }
+
+  .account-deletion-toc__title {
+    margin-block-end: 0.75rem;
+  }
+
+  .account-deletion-toc__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    max-height: none;
+    padding-block: 0.25rem;
+    overflow: visible;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .account-deletion-toc__link {
+    grid-template-columns: 2ch minmax(0, 1fr) auto;
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+  }
+
+  .account-deletion-content {
+    max-width: none;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .account-deletion-page {
+    --account-deletion-sticky-header-offset: calc(
+      env(safe-area-inset-top) + clamp(7.25rem, 19vw, 9.25rem)
+    );
+  }
+
+  .account-deletion-hero {
+    padding: 9.375rem 0 3.125rem;
+  }
+
+  .account-deletion-hero__title {
+    font-size: clamp(2.75rem, 14vw, 5rem);
+  }
+
+  .account-deletion-main {
+    padding-block: 2.5rem;
+  }
+
+  .account-deletion-layout {
+    gap: 1.75rem;
+  }
+
+  .account-deletion-toc {
+    position: relative;
+    top: auto;
+    border-radius: 1.25rem;
+    background: var(--color-off-white);
+    backdrop-filter: none;
+  }
+
+  .account-deletion-toc__list {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .account-deletion-toc__link {
+    display: grid;
+    gap: 0.625rem;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .account-deletion-toc__link:not([aria-current="location"]) {
+    background: var(--color-form-background);
+  }
+
+  .account-deletion-toc__link:not([aria-current="location"]):hover,
+  .account-deletion-toc__link:not([aria-current="location"]):focus-visible {
+    background: #cce2bc;
+  }
+
+  .account-deletion-toc__link:focus-visible {
+    outline-color: var(--color-green-dark);
+  }
+
+  .account-deletion-toc__link[aria-current="location"]:focus-visible {
+    outline-color: #cce2bc;
+  }
+
+  .account-deletion-toc__number {
+    display: inline-block;
+    flex: 0 0 2ch;
+    min-width: 2ch;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    word-break: normal;
+  }
+
+  .account-deletion-toc__link > span:not(.account-deletion-toc__number) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .account-deletion-section {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    scroll-margin-top: calc(var(--account-deletion-sticky-header-offset) + 1rem);
+  }
+
+  .account-deletion-section__title {
+    margin-block-end: 1.25rem;
+    scroll-margin-top: calc(var(--account-deletion-sticky-header-offset) + 1rem);
+  }
+
+  .account-deletion-section__number {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 60rem) and (max-height: 32rem) and (orientation: landscape) {
+  .account-deletion-hero {
+    padding-block: calc(6.5rem + env(safe-area-inset-top))
+      max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  .account-deletion-hero__title {
+    font-size: clamp(2.75rem, 9vw, 4.75rem);
+  }
+
+  .account-deletion-main {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-deletion-page *,
+  .account-deletion-page *::before,
+  .account-deletion-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

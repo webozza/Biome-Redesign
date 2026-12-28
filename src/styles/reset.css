@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-wrap: break-word;
+}
+
+body {
+  min-block-size: 100vh;
+  margin: 0;
+  overflow-x: clip;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote) {
+  margin-block: 0;
+}
+
+:where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+:where(img, picture, video, canvas, svg) {
+  display: block;
+  max-inline-size: 100%;
+}
+
+:where(img, video, canvas) {
+  block-size: auto;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, input, textarea, select):disabled {
+  cursor: not-allowed;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+a {
+  color: inherit;
+  text-decoration-skip-ink: auto;
+}
+
+:where(p, li, dd, a, button, input, textarea, select) {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,75 @@
+{
+  "version": "ed29d928672336379b6a",
+  "replacements": [
+    {
+      "id": "c56c7801e54e553c2a28d",
+      "sourceObject": "website-assets/e87d4041-0dd5-4a44-8608-2e0628748d44.webp",
+      "path": "/images/phone-cutouts/profile-transparent-v1.png"
+    },
+    {
+      "id": "cb8c43c96592d9c97253e",
+      "sourceObject": "website-assets/0d3e6e0c-41c6-407d-a77f-0c006b5cc491.webp",
+      "path": "/images/phone-cutouts/profile-transparent-v1.png"
+    },
+    {
+      "id": "cadcc8a8119dc9b1ba366",
+      "sourceObject": "website-assets/a26372ff-3dc9-49e9-a2d9-8ab5a1f4db68.webp",
+      "path": "/images/phone-cutouts/story-transparent-v1.png"
+    },
+    {
+      "id": "cfe243fd5cab1e193ac1f",
+      "sourceObject": "website-assets/38cbc4c7-6119-4055-8f88-d38d4f0cf3d4.webp",
+      "path": "/images/phone-cutouts/highlight-transparent-v1.png"
+    },
+    {
+      "id": "c424a2fbb12a39ad5606f",
+      "sourceObject": "website-assets/969fd4d8-47a1-4b42-ab34-c0acd79e0697.webp",
+      "path": "/images/phone-cutouts/post-transparent-v1.png"
+    },
+    {
+      "id": "c088dc8b7e7b070644886",
+      "sourceObject": "website-assets/cb5dafb3-506f-4918-ada2-a5dd0dd355bd.webp",
+      "path": "/images/phone-cutouts/story-transparent-v1.png"
+    },
+    {
+      "id": "c374dff966458035cac62",
+      "sourceObject": "website-assets/5ee86ba1-29d6-46ef-95f8-0668a7172cb2.webp",
+      "path": "/images/phone-cutouts/profile-transparent-v1.png"
+    },
+    {
+      "id": "cfc78a114407eebc19cd9",
+      "sourceObject": "website-assets/caf01bb3-7519-437a-872b-ba42ac6eb5cc.webp",
+      "path": "/images/phone-cutouts/story-transparent-v1.png"
+    },
+    {
+      "id": "c7619bcd6cf73e924db42",
+      "sourceObject": "website-assets/82f84b72-1cac-493e-afe9-af916396cebf.webp",
+      "path": "/images/phone-cutouts/story-transparent-v1.png"
+    },
+    {
+      "id": "cb0ec2a64d4ca8d9183a8",
+      "sourceObject": "website-assets/926f5e2f-6945-4a9b-97e1-c4b7c9e3b9a5.webp",
+      "path": "/images/phone-cutouts/highlight-transparent-v1.png"
+    },
+    {
+      "id": "c55619c04b0b11337a2dd",
+      "sourceObject": "website-assets/068968ce-febd-49cd-a672-d27c50786c90.webp",
+      "path": "/images/phone-cutouts/profile-transparent-v1.png"
+    },
+    {
+      "id": "cf3c12ce31a92290795a1",
+      "sourceObject": "website-assets/2f012c8d-e21d-4e4e-a353-faf15ea3b034.webp",
+      "path": "/images/phone-cutouts/highlight-transparent-v1.png"
+    },
+    {
+      "id": "c8a5c57db66d4806b2524",
+      "sourceObject": "website-assets/71987c80-3f55-4400-a5bf-b5df4544184a.webp",
+      "path": "/images/phone-cutouts/post-transparent-v1.png"
+    },
+    {
+      "id": "c65c8a86b22f66951c671",
+      "sourceObject": "website-assets/4df1c791-3d30-481d-991d-2a5a3681db32.webp",
+      "path": "/images/phone-cutouts/trusted-transparent-v1.png"
+    }
+  ]
+}

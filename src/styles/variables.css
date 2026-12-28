@@ -1,0 +1,52 @@
+:root {
+  --color-green-dark: #35453f;
+  --color-off-white: #f7f7f7;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-heading-dark: #35453f;
+  --color-heading-light: #f7f7f7;
+  --color-menu-text: #35453f;
+  --color-quote-text: #000000;
+  --color-description-dark: #35453f;
+  --color-description-light: #ffffff;
+
+  --color-accordion-title: #35453f;
+  --color-accordion-question: #000000;
+
+  --color-form-label: #0b0b0a;
+  --color-form-placeholder: #757575;
+  --color-form-text: #000000;
+  --color-form-background: #e7f0e0;
+
+  --hero-gradient: linear-gradient(248.66deg, #cce2bc 0%, #7cb059 100%);
+
+  --font-heading: "Aclonica", sans-serif;
+  --font-body: "Poppins", sans-serif;
+
+  --font-weight-regular: 400;
+
+  --desktop-heading-size: 351.07px;
+  --desktop-description-size: 18px;
+
+  --heading-line-height: 1;
+  --description-line-height: 1;
+
+  --heading-letter-spacing: 0;
+  --description-letter-spacing: 0;
+
+  --page-padding-inline: clamp(1rem, 4vw, 4rem);
+  --content-max-width: 100rem;
+  --section-spacing: clamp(4rem, 10vw, 10rem);
+  --header-height: clamp(4rem, 8vw, 7rem);
+
+  --font-size-heading-fluid: clamp(3rem, 20vw, var(--desktop-heading-size));
+  --font-size-body-fluid: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+
+  --transition-duration: 200ms;
+  --transition-easing: ease-in-out;
+
+  --z-index-base: 0;
+  --z-index-header: 100;
+  --z-index-overlay: 1000;
+}
