@@ -16,7 +16,7 @@ function registerAuraMotion() {
 
     // Move the product or supporting layer while the reading surface stays steady.
     enter('#ecosystem .portfolio-art', { scale: .95, y: distance / 2 });
-    enter('.market-diptych > figure', { y: distance, scale: .98 }, .14);
+    enter('.market-role .editorial-photo', { y: distance, scale: .98 }, .14);
     enter('#trusted .trust-phones', { x: -distance, rotationY: -6, transformPerspective: 900 });
     enter('#faq details', { x: -distance / 2 }, .045);
     gsap.from('.film-panel .community-photo', {
@@ -48,13 +48,16 @@ const sceneButtons = [...mission.querySelectorAll('.mission-scenes button')];
 const scenePhotos = [...mission.querySelectorAll('.mission-backdrop i')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let sceneIndex = 0;
-let sceneTimer;
+const sceneCount = mission.querySelector(".scene-count");
+let sceneProgress;
 let sceneVisible = false;
 
 function showScene(index) {
   if (index === sceneIndex) return;
   const previous = sceneIndex;
   sceneIndex = index;
+  sceneCount.textContent = (index + 1) + ' | ' + scenePhotos.length;
+  sceneCount.setAttribute('aria-label', 'Scene ' + (index + 1) + ' of ' + scenePhotos.length);
   mission.querySelector("#mission-title + p").textContent = sceneButtons[index].dataset.caption;
   sceneButtons.forEach((button, i) => {
     button.setAttribute('aria-pressed', String(i === index));
@@ -64,13 +67,25 @@ function showScene(index) {
 }
 
 function updateSlideshow() {
-  clearInterval(sceneTimer);
+  sceneProgress?.cancel();
   const staticMode = reducedMotion.matches || document.body.classList.contains('motion-paused');
   const stopped = staticMode || !sceneVisible || document.hidden;
   mission.toggleAttribute('data-still', stopped);
-  if (!stopped) sceneTimer = setInterval(() => showScene((sceneIndex + 1) % scenePhotos.length), 6500);
+  if (stopped) return;
+  sceneProgress = sceneButtons[sceneIndex].querySelector('i').animate(
+    [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+    { duration: 6500, easing: 'linear' }
+  );
+  sceneProgress.onfinish = () => advanceScene(1);
 }
 
+function advanceScene(direction) {
+  showScene((sceneIndex + direction + scenePhotos.length) % scenePhotos.length);
+  updateSlideshow();
+}
+
+mission.querySelector('.scene-prev').addEventListener('click', () => advanceScene(-1));
+mission.querySelector('.scene-next').addEventListener('click', () => advanceScene(1));
 sceneButtons.forEach((button, index) => button.addEventListener('click', () => {
   showScene(index);
   updateSlideshow();
@@ -112,7 +127,7 @@ function observeHomepageReveals() {
   }, { threshold: [0, .25] });
 
   const titles = document.querySelectorAll('main section:not(#mission) h2, #footer .brand');
-  const artwork = document.querySelectorAll('#profile .profile-display, #ecosystem .portfolio-art, .market-diptych .editorial-photo, #trusted .trust-phones, #promotional-video .community-photo');
+  const artwork = document.querySelectorAll('#profile .profile-display, #ecosystem .portfolio-art, .market-role .editorial-photo, #trusted .trust-phones, #promotional-video .community-photo');
   for (const element of [...titles, ...artwork]) {
     element.classList.add(element.matches('h2, .brand') ? 'scroll-title' : 'scroll-art');
     observer.observe(element);

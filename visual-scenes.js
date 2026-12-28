@@ -122,31 +122,6 @@ document.querySelectorAll('[data-demo]').forEach(link => {
   reduced.addEventListener('change', schedule);
 })();
 
-(() => {
-  const market = document.querySelector('#marketplace');
-  const route = market.querySelector('.journey-path');
-  const stops = [...route.children];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let timer;
-  function restart() {
-    clearInterval(timer);
-    stops.forEach(stop => stop.classList.remove('illuminated'));
-    if (!visible || reduced.matches || document.hidden || document.body.classList.contains('motion-paused')) return;
-    let index = 0;
-    stops[index].classList.add('illuminated');
-    timer = setInterval(() => {
-      stops[index].classList.remove('illuminated');
-      index = (index + 1) % stops.length;
-      stops[index].classList.add('illuminated');
-    }, 2600);
-  }
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; restart(); }).observe(route);
-  new MutationObserver(restart).observe(market, {attributes:true, attributeFilter:['data-role']});
-  reduced.addEventListener('change', restart);
-  document.addEventListener('visibilitychange', restart);
-})();
-
 new IntersectionObserver(([entry]) => {
   entry.target.classList.toggle('in-view', entry.isIntersecting);
 }).observe(document.querySelector('#marketplace'));

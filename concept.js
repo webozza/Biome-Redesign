@@ -40,68 +40,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   }), {threshold:.08});
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 }
-const roles = {
-  creator: ['Find a campaign<br>and submit a bid.', 'Explore campaigns, express interest and submit bids. Keep agreed milestones, delivery and feedback together in your workspace.'],
-  brand: ['Publish a brief<br>and choose a Creator.', 'Create campaigns, review Creator interest and bids, and manage agreed work through milestones, evidence and delivery review.']
-};
-const campaignSteps = {
-  creator: [
-    ['Find a brief', 'Browse public campaigns and read what the Brand wants to make.'],
-    ['Propose your work', 'After role approval, express interest or submit a bid for the brief.'],
-    ['Deliver the project', 'Follow the agreed milestones and submit your work for review.']
-  ],
-  brand: [
-    ['Publish a campaign', 'With approved Brand access, describe the brief and the work you need.'],
-    ['Choose a Creator', 'Review interest and bids, then agree on the work and milestones.'],
-    ['Review delivery', 'Check submitted evidence and give feedback on the agreed deliverables.']
-  ]
-};
-const tabs = [...document.querySelectorAll('[data-role]')];
-const browse = document.querySelector('.market-browse');
-const browseLink = browse.querySelector('a');
-const creatorAction = {
-  title: browse.querySelector('h3').textContent,
-  description: browse.querySelector('p').textContent,
-  url: browseLink.href,
-  label: 'Browse campaigns'
-};
-const brandAction = {
-  title: 'Join as a Brand',
-  description: 'Explore the registration routes and approval steps for Brand access.',
-  url: '#join',
-  label: 'Explore Brand eligibility'
-};
-function selectRole(tab) {
-  const isCreator = tab.dataset.role === 'creator';
-  const action = isCreator ? creatorAction : brandAction;
-  browse.querySelector('h3').textContent = action.title;
-  browse.querySelector('p').textContent = action.description;
-  browseLink.href = action.url;
-  browseLink.target = isCreator ? '_blank' : '_self';
-  browseLink.firstChild.textContent = action.label + ' ';
-  browseLink.querySelector('span').textContent = isCreator ? '↗' : '↓';
-  tabs.forEach(item => {item.setAttribute('aria-selected',String(item === tab)); item.tabIndex = item === tab ? 0 : -1;});
-  document.querySelector('#marketplace').dataset.role = tab.dataset.role;
-  const panel = document.querySelector('#role-copy');
-  panel.setAttribute('aria-labelledby',tab.id);
-  panel.querySelector('h3').innerHTML = roles[tab.dataset.role][0];
-  panel.querySelector('p').textContent = roles[tab.dataset.role][1];
-  document.querySelectorAll('.journey-path > div').forEach((step, index) => {
-    const [title, description] = campaignSteps[tab.dataset.role][index];
-    step.querySelector('h4').textContent = title;
-    step.querySelector('p').textContent = description;
-  });
-}
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => selectRole(tab));
-  tab.addEventListener('keydown', event => {
-    if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {
-      event.preventDefault(); const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(item => item !== tab);
-      selectRole(next); next.focus();
-    }
-  });
-});
-selectRole(tabs[0]);
 const information = {
   bmid: ['Your Biome identity', '<p>BMID is optional. You can use your social profile and browse public campaigns while you decide whether to apply.</p><ol class="bmid-steps"><li><strong>Prepare your profile</strong>Complete the identity and supported social-account requirements.</li><li><strong>Submit for review</strong>Send your BMID application and follow its status in the app.</li><li><strong>Use your approved features</strong>Your approved identity and roles determine which portfolio and Marketplace features you can use.</li></ol>'],
   content: ['Content & Box', '<p>BMID Content is internal content. Box covers supported external content.</p><p>Own and Share declarations describe the submission. Share requires acceptance from the tagged verified user. Availability depends on supported platforms and permissions.</p><p>Approval is not proof of copyright ownership or authenticity.</p>'],

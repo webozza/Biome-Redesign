@@ -992,14 +992,18 @@
 }
 
 #profile { position:relative; isolation:isolate; overflow:hidden; }
-.mission-scenes button { position:relative; }
-@media(prefers-reduced-motion:no-preference) {
-  #mission:not([data-still]) .mission-scenes button[aria-pressed=true]::after {
-    content:''; position:absolute; bottom:5px; left:15%; width:70%; height:2px;
-    background:#517146; transform-origin:left; animation:mission-progress 6.5s linear both;
-  }
-  @keyframes mission-progress { from {transform:scaleX(0)} to {transform:scaleX(1)} }
-}
+#mission .mission-controls { display: block; width: min(100%, 420px); }
+#mission .mission-controls button { background: transparent; border: 0; padding: 0; border-radius: 0; color: #fffdf2; }
+.mission-scenes { display: flex; flex-wrap: nowrap; gap: 9px; }
+.mission-scenes button { flex: 1; display: grid; align-items: center; }
+.scene-track { display: block; height: 2px; background: #ffffff68; }
+.scene-track i { display: block; height: 100%; background: #fffdf2; transform-origin: left; transform: scaleX(0); }
+.mission-scenes [aria-pressed=true] .scene-track i { transform: scaleX(1); }
+.scene-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: -6px; }
+.scene-navigation button { width: 44px; }
+.scene-navigation button span { display: inline-block; width: 10px; height: 10px; font-size: 0; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.scene-navigation .scene-prev span { transform: rotate(-135deg); }
+.scene-count { color: #fffdf2; font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* Warm window light belongs to the photographs; the screen casts its own light. */
 .mission-backdrop::after {
@@ -1516,6 +1520,7 @@ body:not(.motion-paused) .portfolio-art.lit::after { display: none; }
 
 #promotional-video .film-panel { grid-template-columns: minmax(0, 1fr); gap: 0; background-color: #182a21; }
 .film-panel .film-copy { max-width: 30rem; }
+.film-copy p { max-width: 33ch; margin: 12px 0 18px; color: #fffdf2; line-height: 1.5; }
 .film-player { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #182a21; }
 .film-panel.is-playing { min-height: 0; overflow: visible; clip-path: inset(0 round 10px); }
 .film-panel.is-playing .film-player { position: relative; width: 100%; align-self: start; opacity: 1; visibility: visible; }
@@ -1864,4 +1869,25 @@ html::-webkit-scrollbar { display: none; }
 .registration-pass h3 small { display: inline-block; vertical-align: middle; letter-spacing: normal; font-weight: 500; }
 @media(max-width:760px) {
   .site-footer nav a { display: flex; align-items: center; min-height: 44px; }
+}
+
+.market-role {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-areas: "photo label" "photo details";
+  column-gap: clamp(28px,5vw,80px);
+  padding-block: clamp(28px,4vw,58px);
+  border-top: 1px solid #bdd0b5;
+}
+#for-brands { grid-template-areas: "label photo" "details photo"; }
+.market-role .eyebrow { grid-area: label; align-self: end; margin-bottom: 12px; color: #4c6946; }
+.market-role .editorial-photo { grid-area: photo; align-self: stretch; height: auto; min-height: 290px; border-radius: 12px; }
+.role-details { grid-area: details; }
+.role-details h3 { max-width: 19ch; margin: 0; font-size: clamp(28px,3vw,44px); line-height: 1.1; }
+.role-details ol { margin: 22px 0; padding-inline-start: 1.5em; }
+.role-details li { margin-block: 10px; padding-inline-start: 5px; line-height: 1.55; }
+.role-details li::marker { color: #506e4b; }
+@media(max-width:760px) {
+  #marketplace .market-role { grid-template-columns: minmax(0,1fr); grid-template-areas: "label" "photo" "details"; }
+  .market-role .editorial-photo { min-height: 0; aspect-ratio: 1.85; margin-bottom: 20px; }
 }
