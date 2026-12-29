@@ -2,7 +2,8 @@
 (() => {
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const paused = () => media.matches || document.body.classList.contains('motion-paused');
-  const tabs=[...document.querySelectorAll('[data-screen]')];
+  const tablist = document.querySelector('#profile .product-select');
+  const tabs = [...tablist.querySelectorAll('[role=tab]')];
   const product = document.querySelector('.profile-main');
   const names = {profile:'Personal Biome profile', story:'Create a story in Biome Aura', post:'Create a post in Biome Aura'};
   const panel=document.querySelector('#profile-stage');
@@ -17,7 +18,9 @@
   let timer;
   function cycleScreens() {
     clearInterval(timer);
-    if (!visible || manual || paused() || document.hidden) return;
+    const cycling = visible && !manual && !paused() && !document.hidden;
+    tablist.classList.toggle('cycling', cycling);
+    if (!cycling) return;
     timer = setInterval(() => {
       const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
       select(tabs[(current + 1) % tabs.length]);
@@ -28,7 +31,7 @@
     panel.classList.toggle('in-view', visible);
     cycleScreens();
   }, { threshold: .3 }).observe(panel);
-  function takeControl() { manual = true; clearInterval(timer); }
+  function takeControl() { manual = true; cycleScreens(); }
   tabs.forEach(tab => {
     tab.addEventListener('click', takeControl);
     tab.addEventListener('focus', takeControl);
@@ -67,60 +70,14 @@ document.querySelectorAll('[data-demo]').forEach(link => {
   });
 });
 
-(() => {
-  const list = document.querySelector('.portfolio-tabs');
-  const tabs = [...list.querySelectorAll('[role=tab]')];
-  const scenes = document.querySelectorAll('.portfolio-scene');
-  const art = document.querySelector('.portfolio-art');
-  const section = list.closest('section');
-  const symbols = section.querySelectorAll('.bmid-symbol');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const dialog = document.querySelector('#info-dialog');
-  let selected = 0;
-  let visible = false;
-  let timer;
-
-  function schedule() {
-    clearTimeout(timer);
-    if (!visible || document.hidden || reduced.matches || dialog.open ||
-        document.body.classList.contains('motion-paused') || section.contains(document.activeElement)) return;
-    timer = setTimeout(() => select((selected + 1) % tabs.length), 8000);
+const featureArrival = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('feature-arrived');
+    observer.unobserve(entry.target);
   }
-  function select(index) {
-    tabs.forEach((tab, i) => {
-      const active = i === index;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-      scenes[i].classList.toggle('current', active);
-      symbols[i].classList.toggle('is-active', active);
-    });
-    selected = index;
-    list.style.setProperty('--tab', index);
-    schedule();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(index));
-    tab.addEventListener('keydown', event => {
-      const targets = { Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length };
-      if (!(event.key in targets)) return;
-      event.preventDefault();
-      select(targets[event.key]);
-      tabs[targets[event.key]].focus();
-    });
-  });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    section.classList.toggle('in-view', visible);
-    if (visible) art.classList.add('lit');
-    schedule();
-  }).observe(art);
-  section.addEventListener('focusin', schedule);
-  section.addEventListener('focusout', () => queueMicrotask(schedule));
-  dialog.addEventListener('close', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', schedule);
-})();
+}, { threshold: 0.18 });
+document.querySelectorAll('.feature-choice').forEach(card => featureArrival.observe(card));
 
 new IntersectionObserver(([entry]) => {
   entry.target.classList.toggle('in-view', entry.isIntersecting);
@@ -316,3 +273,14 @@ const marketPanelObserver = new IntersectionObserver(entries => {
   }
 });
 document.querySelectorAll('.market-role').forEach(panel => marketPanelObserver.observe(panel));
+
+const accessSteps = document.querySelector('.market-access-steps');
+if (accessSteps) {
+  const accessObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      accessSteps.classList.add('is-visible');
+      accessObserver.disconnect();
+    }
+  }, { threshold: 0.5 });
+  accessObserver.observe(accessSteps);
+}
