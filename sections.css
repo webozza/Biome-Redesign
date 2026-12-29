@@ -2579,7 +2579,7 @@ body.motion-paused #join .registration-pass,
 }
 
 #marketplace { background: #fafbf6; color: #283f34; }
-.market-opening { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(24px,4vw,64px); padding-bottom: clamp(36px,5vw,72px); border-bottom: 1px solid #b9c9b3; }
+.market-opening { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr); align-items: center; gap: clamp(24px,4vw,64px); padding-bottom: clamp(36px,5vw,72px); border-bottom: 1px solid #b9c9b3; }
 #marketplace .market-opening .market-top { display: block; text-align: left; margin: 0; }
 #marketplace .market-opening h2 { font-size: clamp(44px,5.7vw,86px); line-height: 1; }
 #marketplace .market-opening h2 span { display: block; }
@@ -2606,8 +2606,7 @@ body.motion-paused #join .registration-pass,
 #marketplace .market-opening h2 { width: fit-content; margin: 0; line-height: .98; }
 #marketplace .market-opening p { margin: 22px 0; max-width: 39ch; }
 #marketplace .market-opening .market-actions { width: 100%; justify-content: flex-start; }
-.market-screen { display: block; }
-.market-screen img { mix-blend-mode: multiply; }
+.market-screen { display: block; mix-blend-mode: multiply; }
 #marketplace .market-role-pair .role-portrait { height: clamp(200px,20vw,272px); }
 #for-creators .market-photo { object-position: 50% 33%; }
 #for-brands .market-photo { object-position: 50% 24%; }
